@@ -1,0 +1,2 @@
+# video-uygulamam
+AI UYGULAMAM
