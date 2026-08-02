@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Üretim Aracım</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+    background: #f4f2ee;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+  }
+  p.sub {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 24px 0;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #1a1a1a;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #333; }
+  button:disabled { background: #aaa; cursor: not-allowed; }
+  #result {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f4f2ee;
+    font-size: 13px;
+    color: #444;
+    display: none;
+    white-space: pre-wrap;
+  }
+  .badge {
+    display: inline-block;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">TEST MODU — gerçek video üretmiyor</span>
+    <h1>Video Üretim Aracım</h1>
+    <p class="sub">Bir konu/prompt yazın, düğmeye basın. Şu an sadece arayüzü test ediyoruz — gerçek AI bağlantısı henüz eklenmedi.</p>
+
+    <label for="prompt">Video için konu / açıklama</label>
+    <textarea id="prompt" placeholder="Örn: Kaygı ile ilgili 30 saniyelik bir psikoloji videosu"></textarea>
+
+    <button id="generateBtn" onclick="handleGenerate()">Video Üret (test)</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function handleGenerate() {
+      const promptText = document.getElementById('prompt').value.trim();
+      const resultBox = document.getElementById('result');
+      const btn = document.getElementById('generateBtn');
+
+      if (!promptText) {
+        resultBox.style.display = 'block';
+        resultBox.textContent = 'Lütfen önce bir konu/prompt yazın.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Üretiliyor (test)...';
+      resultBox.style.display = 'none';
+
+      // Şu an gerçek bir API çağrısı YOK — sadece arayüzün çalıştığını gösteriyoruz.
+      // Bir sonraki adımda burası gerçek video üretim API'sine bağlanacak.
+      setTimeout(() => {
+        resultBox.style.display = 'block';
+        resultBox.textContent = 'Test başarılı ✓\n\nAlınan prompt: "' + promptText + '"\n\nBu aşamada gerçek video üretilmedi. Arayüz doğru çalışıyor — bir sonraki adımda buraya gerçek video üretim bağlantısını ekleyeceğiz.';
+        btn.disabled = false;
+        btn.textContent = 'Video Üret (test)';
+      }, 800);
+    }
+  </script>
+</body>
+</html>
